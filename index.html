@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Vadiya Clothing - Katalog Busana Muslimah Premium Anak, Remaja & Dewasa</title>
+  <meta name="description" content="Temukan koleksi busana muslimah terbaik untuk anak-anak, remaja, hingga wanita dewasa di Vadiya Clothing. Katalog lengkap premium syar'i terintegrasi WhatsApp.">
+  <meta name="keywords" content="busana muslimah, gamis syar'i, tunik crinkle, abaya jetblack, mukena silk, hijab anak, busana muslimah sukoharjo, vadiya clothing">
+  <meta name="author" content="Vadiya Clothing">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vadiya Clothing - Katalog Busana Muslimah Premium">
+  <meta property="og:description" content="Koleksi busana muslimah syar'i terlengkap dari Vadiya Clothing Sukoharjo dengan pemesanan WhatsApp.">
+  <meta property="og:image" content="assets/images/hero.png">
+  
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo-container" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <img src="assets/images/logo.jpg" alt="Vadiya Clothing Logo" style="height: 48px; width: auto; border-radius: 6px; object-fit: contain;">
+        <span class="logo" style="font-family: var(--font-heading); font-size: 1.45rem; font-weight: 700; color: var(--primary);">Vadiya <span style="font-weight: 300; font-style: italic; color: var(--text-main);">Clothing</span></span>
+      </a>
+      
+      <div class="nav-actions">
+        <!-- Settings Link (Allows user to configure their WA number easily) -->
+        <button class="settings-trigger" onclick="openSettingsModal()" title="Pengaturan WhatsApp Admin">
+          <i class="fa-solid fa-gears"></i> WA Config
+        </button>
+        
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme" title="Ubah Tema">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        
+        <!-- Cart Trigger (Nav-bar) -->
+        <button class="icon-btn" onclick="toggleCartDrawer()" aria-label="Open Shopping Cart" title="Keranjang Belanja">
+          <i class="fa-solid fa-shopping-bag"></i>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-banner">
+      <div class="hero-content">
+        <span class="hero-subtitle">Koleksi Terbaru 2026</span>
+        <h1 class="hero-title">Pesona Anggun Busana Muslimah</h1>
+        <p class="hero-description">Busana muslimah terbaik, sejuk, dan syar'i. Dirancang khusus untuk kenyamanan aktivitas ibadah dan harian anak, remaja, hingga dewasa.</p>
+        <a href="#katalog" class="btn">
+          <i class="fa-solid fa-bag-shopping"></i> Temukan Koleksi
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controls: Kategori & Pencarian -->
+  <section class="controls-section" id="katalog">
+    <div class="search-filter-bar">
+      <!-- Search Input -->
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-input" placeholder="Cari gamis syar'i, tunik crinkle, mukena silk, hijab...">
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="category-tabs">
+        <button class="tab-btn active" data-category="all">Semua Koleksi</button>
+        <button class="tab-btn" data-category="anak">Anak-anak (Kids)</button>
+        <button class="tab-btn" data-category="remaja">Remaja (Teens)</button>
+        <button class="tab-btn" data-category="dewasa">Dewasa (Adults)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Grid -->
+  <main class="products-section">
+    <div class="section-header">
+      <h2 class="section-title">Katalog Produk</h2>
+      <p class="section-subtitle">Pilih produk favorit Anda dan selesaikan pesanan dengan mudah via WhatsApp.</p>
+    </div>
+    
+    <div class="product-grid" id="product-grid">
+      <!-- Products will be generated dynamically by app.js -->
+    </div>
+  </main>
+
+  <!-- Floating Cart Trigger Button -->
+  <button class="floating-cart-trigger" onclick="toggleCartDrawer()" aria-label="Open Cart" title="Buka Keranjang WA">
+    <i class="fa-solid fa-shopping-basket"></i>
+    <span class="cart-count">0</span>
+  </button>
+
+  <!-- Cart Drawer (WhatsApp Cart Drawer) -->
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3 class="modal-title"><i class="fa-solid fa-shopping-cart" style="color: var(--primary);"></i> Keranjang WA</h3>
+      <button class="close-btn" onclick="toggleCartDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <!-- Cart Items list -->
+    <div class="cart-items" id="cart-items">
+      <!-- Dynamic cart items here -->
+    </div>
+    
+    <!-- Cart Summary -->
+    <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cart-total">Rp 0</span>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Total Bayar</span>
+        <span id="cart-total-final">Rp 0</span>
+      </div>
+      <button id="cart-checkout-btn" class="btn cart-checkout-btn">
+        <i class="fa-brands fa-whatsapp"></i> Kirim Order ke WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Detail Busana</h3>
+        <button class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <!-- Image Preview -->
+        <div class="modal-img-wrapper">
+          <img src="" alt="" id="modal-img" class="modal-img">
+        </div>
+        <!-- Detail Info -->
+        <div class="modal-details">
+          <h2 id="modal-title" class="modal-title" style="margin-bottom: 0.5rem; line-height: 1.2;">Nama Produk</h2>
+          <div id="modal-price" class="modal-price">Rp 0</div>
+          
+          <div class="modal-meta">
+            <p><strong>Bahan:</strong> <span id="modal-material">Bahan Premium</span></p>
+            <p><strong>Panduan Ukuran:</strong> <br><span id="modal-chart" style="font-size: 0.85rem; color: var(--text-muted); font-style: italic;">Panduan Ukuran</span></p>
+          </div>
+          
+          <p id="modal-desc" class="modal-desc">Deskripsi produk lengkap akan ditampilkan di sini.</p>
+          
+          <!-- Size Selector -->
+          <div class="options-group">
+            <span class="options-label">Pilih Ukuran:</span>
+            <div class="size-selector" id="modal-sizes">
+              <!-- Sizes will be generated dynamically -->
+            </div>
+          </div>
+          
+          <!-- Qty Selector -->
+          <div class="options-group">
+            <span class="options-label">Jumlah (Pcs):</span>
+            <div class="qty-selector">
+              <button class="qty-btn minus"><i class="fa-solid fa-minus"></i></button>
+              <input type="number" id="modal-qty" class="qty-input" value="1" min="1" readonly>
+              <button class="qty-btn plus"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+          
+          <!-- Modal Actions -->
+          <div class="modal-footer-actions">
+            <button id="modal-add-cart-btn" class="btn" style="flex-grow: 1;">
+              <i class="fa-solid fa-cart-arrow-down"></i> Masuk Keranjang
+            </button>
+            <button id="modal-buy-now-btn" class="btn btn-secondary-outline" style="border-radius: 30px; font-weight: 500;" title="Pesan langsung produk ini saja via WA">
+              <i class="fa-brands fa-whatsapp"></i> Beli Langsung
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (WA Configuration) -->
+  <div id="settings-modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-gears" style="color: var(--primary);"></i> WA Admin Config</h3>
+        <button class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" style="grid-template-columns: 1fr; padding: 1.5rem;">
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Ubah konfigurasi berikut agar tombol order otomatis mengarah ke WhatsApp Admin Anda.</p>
+        
+        <div class="form-group">
+          <label for="settings-wa-number">No. WhatsApp Admin:</label>
+          <input type="text" id="settings-wa-number" placeholder="Contoh: 628123456789">
+          <small class="form-help">Gunakan kode negara (62 untuk Indonesia). Contoh: 62812XXXXXXXX tanpa spasi/tanda +.</small>
+        </div>
+        
+        <div class="form-group">
+          <label for="settings-wa-greeting">Kalimat Pembuka Chat:</label>
+          <textarea id="settings-wa-greeting" rows="3" placeholder="Halo Admin..."></textarea>
+          <small class="form-help">Pesan awal yang akan terkirim secara otomatis sebelum daftar belanjaan.</small>
+        </div>
+        
+        <button id="save-settings-btn" class="btn" style="width: 100%; margin-top: 1rem;">
+          <i class="fa-solid fa-floppy-disk"></i> Simpan Konfigurasi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-about">
+        <a href="#" class="logo-container" style="display: flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 1rem;">
+          <img src="assets/images/logo.jpg" alt="Vadiya Clothing Logo" style="height: 40px; width: auto; border-radius: 4px;">
+          <span class="logo" style="font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; color: var(--primary);">Vadiya <span style="font-weight: 300; font-style: italic; color: var(--text-main);">Clothing</span></span>
+        </a>
+        <p>Vadiya Clothing menghadirkan busana muslimah syar'i premium yang sejuk, anggun, dan nyaman untuk buah hati hingga dewasa. Menutup aurat dengan penuh gaya.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-link" title="Tiktok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="social-link" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+      </div>
+      
+      <div>
+        <h4 class="footer-title">Kategori Busana</h4>
+        <ul class="footer-links">
+          <li><a href="#katalog" onclick="document.querySelector('[data-category=\'anak\']').click()">Koleksi Anak-anak</a></li>
+          <li><a href="#katalog" onclick="document.querySelector('[data-category=\'remaja\']').click()">Koleksi Remaja Putri</a></li>
+          <li><a href="#katalog" onclick="document.querySelector('[data-category=\'dewasa\']').click()">Koleksi Wanita Dewasa</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h4 class="footer-title">Kontak & Jam Kerja</h4>
+        <div class="footer-contact-info">
+          <p><i class="fa-solid fa-map-marker-alt"></i> Perum Bumi Dukuh Asri F15, Dukuh, Sukoharjo</p>
+          <p><i class="fa-solid fa-envelope"></i> bundavadiya@gmail.com</p>
+          <p><i class="fa-solid fa-phone"></i> +62 895-4226-26785</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Vadiya Clothing. All rights reserved.</p>
+      <p>Dibuat dengan <i class="fa-solid fa-heart" style="color: #c94a4a; font-size: 0.8rem;"></i> untuk Kemudahan Belanja Anda</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Link the subtotal to final total in cart footer
+    const observer = new MutationObserver(function() {
+      const subtotal = document.getElementById('cart-total').textContent;
+      document.getElementById('cart-total-final').textContent = subtotal;
+    });
+    observer.observe(document.getElementById('cart-total'), { childList: true, characterData: true, subtree: true });
+  </script>
+</body>
+</html>
